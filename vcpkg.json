@@ -1,0 +1,7 @@
+{
+  "name": "page-slicer",
+  "version-string": "1.0.0",
+  "dependencies": [
+    "qpdf"
+  ]
+}
