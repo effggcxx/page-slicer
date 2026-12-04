@@ -6,8 +6,10 @@
 #include <qpdf/QPDFPageDocumentHelper.hh>
 #include <qpdf/QPDFWriter.hh>
 #include <algorithm>
+#include <cstdlib>
 #include <exception>
-#include <memory>
+#include <iterator>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -92,13 +94,14 @@ void exportPages(HWND owner) {
             throw std::runtime_error("The ending page is beyond the number of pages in this PDF.");
         }
 
-        QPDF output = QPDF::emptyPDF();
+        QPDF output;
+        output.emptyPDF();
         QPDFPageDocumentHelper outputPages(output);
         for (unsigned int page = first; page <= last; ++page) {
             outputPages.addPage(pages.at(page - 1), false);
         }
 
-        QPDFWriter writer(&output, outputUtf8.c_str());
+        QPDFWriter writer(output, outputUtf8.c_str());
         writer.write();
 
         const std::wstring message = L"Export complete. Saved " + std::to_wstring(last - first + 1) + L" page(s).";
