@@ -1,6 +1,7 @@
 {
   "name": "page-slicer",
   "version-string": "1.0.0",
+  "builtin-baseline": "ce8bee37fe721f950c78224cda5983aef6626ad5",
   "dependencies": [
     "qpdf"
   ]

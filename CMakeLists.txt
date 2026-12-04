@@ -9,7 +9,7 @@ find_package(qpdf CONFIG REQUIRED)
 
 add_executable(PageSlicer WIN32 src/main.cpp)
 target_link_libraries(PageSlicer PRIVATE qpdf::libqpdf comdlg32)
-target_compile_definitions(PageSlicer PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_compile_definitions(PageSlicer PRIVATE UNICODE _UNICODE)
 if(MSVC)
     target_compile_options(PageSlicer PRIVATE /W4 /permissive- /utf-8)
     set_property(TARGET PageSlicer PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")

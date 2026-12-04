@@ -16,10 +16,9 @@ The Windows x64 executable is built by GitHub Actions. Open the repository's **A
 
 ## Build locally
 
-Requirements: Visual Studio 2022 C++ tools, CMake 3.20+, and vcpkg.
+Requirements: Visual Studio 2022 C++ tools, CMake 3.20+, and vcpkg (set `VCPKG_INSTALLATION_ROOT` to its folder). The configure step installs QPDF automatically.
 
 ```powershell
-vcpkg install qpdf:x64-windows-static
 cmake -S . -B build -A x64 -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static
 cmake --build build --config Release
 ```
