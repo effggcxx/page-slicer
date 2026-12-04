@@ -22,9 +22,10 @@ jobs:
 
       - name: Install QPDF (static)
         shell: pwsh
+        env:
+          VCPKG_DEFAULT_TRIPLET: x64-windows-static
         run: |
-          vcpkg install qpdf:x64-windows-static
-          "VCPKG_DEFAULT_TRIPLET=x64-windows-static" | Out-File -FilePath $env:GITHUB_ENV -Append
+          vcpkg install
 
       - name: Configure
         run: cmake -S . -B build -A x64 -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static
